@@ -113,6 +113,48 @@ img {
   color: var(--ink);
 }
 
+/* Countdown */
+
+.countdown {
+  padding: 3rem 0 2.5rem;
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.25rem, 5vw, 3rem);
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.5rem;
+}
+
+.countdown-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  color: var(--gold);
+  line-height: 1;
+}
+
+.countdown-label {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #6b6255;
+}
+
+.countdown-arrived {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  font-style: italic;
+}
+
 /* Sections */
 
 main {

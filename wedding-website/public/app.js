@@ -11,6 +11,39 @@ document.querySelectorAll('img').forEach((img) => {
   }, { once: true });
 });
 
+// Countdown to the wedding.
+const countdownSection = document.getElementById('countdown');
+if (countdownSection) {
+  const target = new Date(countdownSection.dataset.weddingDatetime).getTime();
+  const els = {
+    days: countdownSection.querySelector('[data-unit="days"]'),
+    hours: countdownSection.querySelector('[data-unit="hours"]'),
+    minutes: countdownSection.querySelector('[data-unit="minutes"]'),
+    seconds: countdownSection.querySelector('[data-unit="seconds"]'),
+  };
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      countdownSection.querySelector('.countdown-grid').innerHTML = '<p class="countdown-arrived">Today\'s the day!</p>';
+      clearInterval(timer);
+      return;
+    }
+    const totalSeconds = Math.floor(diff / 1000);
+    els.days.textContent = pad(Math.floor(totalSeconds / 86400));
+    els.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+    els.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+    els.seconds.textContent = pad(totalSeconds % 60);
+  }
+
+  tick();
+  const timer = setInterval(tick, 1000);
+}
+
 const form = document.getElementById('rsvp-form');
 const message = document.getElementById('rsvp-message');
 
